@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:store/assets/Pages/loginandsignup.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,6 +11,6 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Scaffold(backgroundColor: Color(0xFF0C1511)));
+    return MaterialApp(debugShowCheckedModeBanner: false, home: Auth());
   }
 }
