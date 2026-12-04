@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:store/assets/Pages/loginandsignup.dart';
+import 'package:store/assets/Auth/loginandsignup.dart';
 
 void main() {
   runApp(const MyApp());

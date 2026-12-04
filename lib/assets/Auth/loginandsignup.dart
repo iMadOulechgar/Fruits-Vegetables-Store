@@ -1,6 +1,8 @@
+// ignore_for_file: avoid_unnecessary_containers
+
 import 'package:material_ui/material_ui.dart';
-import 'package:store/assets/Pages/login.dart';
-import 'package:store/assets/Pages/signup.dart';
+import 'package:store/assets/Auth/login.dart';
+import 'package:store/assets/Auth/signup.dart';
 import 'package:store/theme.dart';
 
 class Auth extends StatefulWidget {
@@ -53,69 +55,78 @@ class _AuthState extends State<Auth> {
                 ),
                 child: Column(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () {
-                              setState(() {
-                                onclickchangecolor(true);
-                              });
-                            },
-                            style: ElevatedButton.styleFrom(
-                              padding: EdgeInsets.symmetric(vertical: 12),
-                              backgroundColor: isSignIn
-                                  ? ImadStoreTheme.onPrimary
-                                  : ImadStoreTheme.surfaceHigh,
-                              elevation: 0,
-                              overlayColor: Colors.transparent,
-                              shadowColor: Colors.transparent,
+                    Container(
+                      padding: EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(color: ImadStoreTheme.outline),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                setState(() {
+                                  onclickchangecolor(true);
+                                });
+                              },
+                              style: ElevatedButton.styleFrom(
+                                padding: EdgeInsets.symmetric(vertical: 14),
+                                backgroundColor: isSignIn
+                                    ? ImadStoreTheme.onPrimary
+                                    : ImadStoreTheme.surfaceHigh,
+                                elevation: 0,
+                                overlayColor: Colors.transparent,
+                                shadowColor: Colors.transparent,
 
-                              splashFactory: NoSplash.splashFactory,
+                                splashFactory: NoSplash.splashFactory,
 
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
                               ),
-                            ),
-                            child: Text(
-                              'Sign in',
-                              style: TextStyle(
-                                color: ImadStoreTheme.onSurfaceMuted,
+                              child: Text(
+                                'Sign in',
+                                style: TextStyle(
+                                  color: ImadStoreTheme.onSurfaceMuted,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () {
-                              setState(() {
-                                onclickchangecolor(false);
-                              });
-                            },
-                            style: ElevatedButton.styleFrom(
-                              padding: EdgeInsets.symmetric(vertical: 12),
-                              backgroundColor: isSignIn
-                                  ? ImadStoreTheme.surfaceHigh
-                                  : ImadStoreTheme.onPrimary,
-                              elevation: 0,
-                              overlayColor: Colors.transparent,
-                              shadowColor: Colors.transparent,
-                              splashFactory: NoSplash.splashFactory,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                setState(() {
+                                  onclickchangecolor(false);
+                                });
+                              },
+                              style: ElevatedButton.styleFrom(
+                                padding: EdgeInsets.symmetric(vertical: 14),
+                                backgroundColor: isSignIn
+                                    ? ImadStoreTheme.surfaceHigh
+                                    : ImadStoreTheme.onPrimary,
+                                elevation: 0,
+                                overlayColor: Colors.transparent,
+                                shadowColor: Colors.transparent,
+                                splashFactory: NoSplash.splashFactory,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
                               ),
-                            ),
-                            child: Text(
-                              'Sign Up',
-                              style: TextStyle(
-                                color: ImadStoreTheme.onSurfaceMuted,
+                              child: Text(
+                                'Sign Up',
+                                style: TextStyle(
+                                  color: ImadStoreTheme.onSurfaceMuted,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
+
                     (isSignIn) ? Login() : SignUp(),
+
                     SizedBox(height: 25),
                     ElevatedButton(
                       onPressed: () {},
